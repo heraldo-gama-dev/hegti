@@ -10,6 +10,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Execute commands on Droplet to SSH
         uses: appleboy/ssh-action@v1.0.3
         with:
@@ -20,6 +22,7 @@ jobs:
           script: |
             echo "Conected on Droplet! Startind deploy process..."
             cd ~/hegti-site/hegti
+            git remote set-url origin https://x-access-token:${{ secrets.PAT_TOKEN }}@github.com/heraldo.gama.dev/hegti.git
             # Pull the latest changes from the main branch
             git pull origin main
             echo "Deploy process finished! "
